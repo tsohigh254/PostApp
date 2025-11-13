@@ -1,0 +1,76 @@
+﻿@model List<PostApp.Models.Post>
+
+<h1>Post List</h1>
+
+<a class="btn btn-primary" href="/Posts/Create">+ Create New Post</a>
+
+<form method="get" style="margin-top:20px;">
+    <input type="text" name="search" placeholder="Search..." value="@ViewBag.Search" />
+
+    <select name="sort">
+        <option value="">No sort</option>
+
+        @if ((string)ViewBag.Sort == "asc")
+        {
+            <option value="asc" selected>A-Z</option>
+        }
+        else
+        {
+            <option value="asc">A-Z</option>
+        }
+
+        @if ((string)ViewBag.Sort == "desc")
+        {
+            <option value="desc" selected>Z-A</option>
+        }
+        else
+        {
+            <option value="desc">Z-A</option>
+        }
+    </select>
+
+
+
+    <button type="submit">Apply</button>
+</form>
+
+@if (Model.Count == 0)
+{
+    <p>No posts found.</p>
+}
+else
+{
+    <table class="table table-bordered" style="margin-top:20px;">
+        <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Image</th>
+            <th>Actions</th>
+        </tr>
+
+        @foreach (var post in Model)
+        {
+            <tr>
+                <td>@post.Name</td>
+                <td>@post.Description</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(post.ImageUrl))
+                    {
+                        <img src="@post.ImageUrl" width="100" />
+                    }
+                    else
+                    {
+                        <span>(no image)</span>
+                    }
+                </td>
+                <td>
+                    <a href="/Posts/Edit/@post.Id">Edit</a>
+
+                    <form method="post" action="/Posts/Delete/@post.Id" style="display:inline;">
+                        <button onclick="return confirm('Delete this post?');">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </table>
+}

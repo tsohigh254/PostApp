@@ -1,0 +1,21 @@
+﻿@model PostApp.Models.Post
+@{
+    ViewBag.Title = "Edit Post";
+}
+
+<h1>Edit Post</h1>
+
+<form method="post">
+    <input type="hidden" name="Id" value="@Model.Id" />
+
+    <label>Name:</label>
+    <input type="text" name="Name" value="@Model.Name" required />
+
+    <label>Description:</label>
+    <textarea name="Description" required>@Model.Description</textarea>
+
+    <label>Image URL:</label>
+    <input type="text" name="ImageUrl" value="@Model.ImageUrl" />
+
+    <button type="submit">Save</button>
+</form>
